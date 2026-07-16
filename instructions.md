@@ -8,7 +8,7 @@ This exercise is intended to evaluate your software engineering skills, coding p
 
 # Time Limit
 
-Please spend **no more than 8 hours** on this assessment.
+Please spend **no more than 3 hours** on this assessment.
 
 If you cannot complete every feature, prioritize delivering a clean, working application rather than implementing every optional feature.
 

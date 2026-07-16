@@ -30,7 +30,8 @@ Ensure you have the following installed:
 - Build the application yourself.
 - Do not copy an existing project.
 - You may use open-source packages.
-- You may use AI tools (ChatGPT, GitHub Copilot, Claude, Gemini, etc.).
+- Do not vibe the exercise.
+- You may use AI tools (ChatGPT, GitHub Copilot, Claude, Gemini, etc.) for research.
 - If AI tools are used, document **where and how** they were used in your README.
 
 You should be able to explain every part of your submission during the technical review.

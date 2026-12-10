@@ -1,196 +1,149 @@
-# Assessment Instructions
+# Senior Developer Assessment Instructions
 
 Thank you for participating in this technical assessment.
 
-This exercise is intended to evaluate your software engineering skills, coding practices, and problem-solving ability.
+This exercise evaluates your individual engineering judgment, architecture discipline, debugging rigor, and ability to build maintainable software under time constraints.
 
----
+## Time Limit & Scope Triage
 
-# Time Limit
+* **Target time limit:** **3 hours** (do not spend days over-engineering).
 
-Please spend **no more than 3 hours** on this assessment.
+* **Prioritize a working core over extras:** Deliver a clean, runnable vertical slice with solid authentication, resource isolation, error handling, and key tests before adding optional enhancements.
 
-If you cannot complete every feature, prioritize delivering a clean, working application rather than implementing every optional feature.
+* **Document what you deferred:** If you run out of time on a feature or refinement, note what you skipped and how you would build it next.
 
----
+## Prerequisites
 
-# Before You Begin
+Ensure your local environment includes:
 
-Ensure you have the following installed:
+* **.NET SDK 8 or later**
 
-- .NET SDK 8 or later
-- Node.js (LTS)
-- SQL Server
-- Git
+* **Node.js (LTS)**
 
----
+* **SQL Server** (local instance, container, or SQL Server Express / LocalDB)
 
-# Rules
+* **Git**
 
-- Build the application yourself.
-- Do not copy an existing project.
-- You may use open-source packages.
-- Do not vibe the exercise.
-- You may use AI tools (ChatGPT, GitHub Copilot, Claude, Gemini, etc.) for research.
-- If AI tools are used, document **where and how** they were used in your README.
+## Rules & Strict No-AI Policy
 
-You should be able to explain every part of your submission during the technical review.
+* **No AI-assisted coding tools:** While we value AI-assisted development in day-to-day workflows, **the use of AI coding assistants, code generators, or LLMs (such as ChatGPT, Claude, GitHub Copilot, Cursor, Gemini, etc.) is strictly prohibited for this assessment**. Our goal is to evaluate your foundational engineering strengths, problem-solving approach, and unaided coding ability.
 
----
+* **Disable AI IDE extensions:** Please disable inline autocomplete and AI chat extensions in your editor before starting the exercise.
 
-# Git Requirements
+* **Build it yourself:** Do not copy an existing project, boilerplate repository, or solution template from another source.
 
-Use Git throughout the assessment.
+* **Allowed resources:** You may consult official framework/language documentation (e.g., Microsoft Learn, MDN, React docs, Stack Overflow for standard API lookups) and use standard open-source NuGet and npm packages appropriate to the stack.
 
-Make meaningful commits instead of one large commit.
+* **Full ownership in review:** You must be able to walk through your code line by line, explain why you chose your design, and diagnose bugs or edge cases during the live technical interview.
 
-Example commit history:
+## Git & Commit Standards
 
-```
-Initial solution setup
+Maintain a clean, readable Git history throughout the assessment:
 
-Configure Entity Framework
+* Commit in logical, focused increments rather than one massive initial commit.
 
-Implement authentication
+* Keep commits scoped to a single concern (setup, schema/migrations, auth, task endpoints/queries, UI, tests, docs).
 
-Implement Task CRUD
-
-Build React UI
-
-Add validation
-
-Update README
-```
-
----
-
-# Code Quality Expectations
-
-We expect to see:
-
-- Clean architecture
-- Meaningful naming
-- Separation of concerns
-- Reusable components
-- Proper validation
-- Error handling
-- Consistent formatting
-
----
-
-# Security Expectations
-
-Your solution should demonstrate good security practices.
-
-Examples include:
-
-- Password hashing
-- JWT Authentication
-- Authorization
-- Input validation
-
-Do **NOT** commit:
-
-- API Keys
-- Secrets
-- JWT Secret Keys
-- Connection Strings containing passwords
-
-Instead include:
+Example commit progression:
 
 ```
-appsettings.example.json
+chore: initialize backend solution and frontend app
+feat(db): add EF Core models, indexes, and initial migration
+feat(auth): implement registration, login, and token handling
+feat(tasks): add user-scoped task CRUD, filtering, and concurrency checks
+feat(ui): build auth views, dashboard, and task management screens
+test: add unit and integration tests for auth and task isolation
+docs: add setup guide, architecture trade-offs, and assumptions
 ```
 
----
+## Engineering & Code Quality Expectations
 
-# Project Structure
+We evaluate how you structure code for clarity, safety, and long-term maintenance:
 
-Organize your solution clearly.
+* **Clear boundaries:** Separate transport/HTTP concerns, application/business logic, persistence, and domain rules instead of putting business logic and EF queries directly inside controllers or components.
 
-Backend example:
+* **Explicit error handling:** Use centralized exception handling and consistent error responses (such as `ProblemDetails`) rather than swallowing errors or leaking raw stack traces.
+
+* **Authoritative validation:** Validate inputs cleanly on the server and mirror key checks in the UI with clear user feedback.
+
+* **Timezone & state discipline:** Handle dates/time zones explicitly and protect shared state against accidental overwrites.
+
+* **Automated verification:** Include unit and/or integration tests covering core business rules, authorization/ownership boundaries, and error cases.
+
+## Security & Secret Hygiene
+
+Follow baseline application security practices:
+
+* Hash passwords with a strong slow hashing algorithm (`PasswordHasher<T>`, Argon2id, or BCrypt).
+
+* Enforce authentication and strict **per-user data isolation** on every task endpoint.
+
+* Validate and sanitize inputs; avoid raw SQL string interpolation.
+
+* **Never commit secrets:** Do not commit API keys, signing secrets, production connection strings, `.env` files with credentials, or `appsettings.Development.json` containing secrets.
+
+* Provide `appsettings.example.json` (and `.env.example` if needed) with safe placeholder values and verify `.gitignore` excludes sensitive or build artifacts.
+
+## Recommended Repository Layout
+
+Keep the repository easy to navigate and run:
 
 ```
-TaskManagement.Api
+repo-root/
+├── backend/          # ASP.NET Core solution (API, application/domain/data layers, tests)
+├── frontend/         # React + TypeScript application
+├── .gitignore
+└── README.md
 ```
 
-Frontend example:
+## README Requirements
 
-```
-task-management-web
-```
+Your root `README.md` must include:
 
----
+1. **Setup & Run Instructions:** Exact commands to configure settings, run migrations, start the backend and frontend, and run automated tests.
 
-# README
+2. **Tech Stack & Key Packages:** Brief overview of libraries and why they were chosen.
 
-Your repository should contain a README explaining:
+3. **Architecture & Trade-Offs:** Key design choices (auth/token flow, data access/indexing, concurrency/error handling) and trade-offs made under the 3-hour limit.
 
-- How to run the backend
-- How to run the frontend
-- Database setup
-- Technologies used
-- Architecture decisions
-- Assumptions made
-- AI usage (if any)
+4. **Assumptions & Deferred Work:** Explicit assumptions (e.g., time zones, validation rules) and any features deferred due to the time limit.
 
----
+## Submission Checklist
 
-# Submission
+Before submitting your GitHub repository URL, confirm:
 
-Submit:
+* [ ] Repository is accessible to the reviewers.
 
-- GitHub repository URL
+* [ ] All work was completed independently without AI coding tools or code generators.
 
-Ensure the repository is accessible before submission.
+* [ ] Backend builds cleanly and EF Core migrations apply to a fresh database.
 
----
+* [ ] Frontend installs and builds without TypeScript or bundler errors.
 
-# How You'll Be Evaluated
+* [ ] Automated tests pass (`dotnet test` and frontend tests if included).
 
-We are looking for engineers who can build maintainable software.
+* [ ] No secrets, tokens, or credentials exist anywhere in the repo or commit history.
 
-Evaluation areas include:
+* [ ] `README.md` accurately reflects the current state of the code.
 
-- Code quality
-- Architecture
-- Backend development
-- Frontend development
-- Database design
-- Authentication
-- Problem-solving
-- Communication
+## During the Technical Review
 
----
+Be ready to discuss:
 
-# During the Interview
+* Why you structured your layers, folders, and components the way you did.
 
-Be prepared to explain:
+* How authentication, authorization, and task ownership isolation work end to end.
 
-- Your project structure
-- Your architecture decisions
-- Authentication implementation
-- Database design
-- Error handling
-- Validation strategy
-- Any trade-offs you made
+* How EF Core queries, indexes, dates, and concurrency/error paths behave under edge cases.
 
----
+* What trade-offs you made within the 3-hour limit and what you would improve in production.
 
-# Tips
+## Practical Tips
 
-✔ Keep your solution simple.
+* **Start with a thin vertical slice:** Get health/auth/database connectivity working early before building every screen.
 
-✔ Write clean, readable code.
+* **Keep complexity proportional:** Favor clear, idiomatic code over clever abstractions or premature patterns.
 
-✔ Make small, meaningful commits.
+* **Test the tricky paths:** Verify unauthorized access, invalid input, missing records, and concurrency/edge cases—not just happy paths.
 
-✔ Handle errors gracefully.
-
-✔ Focus on maintainability over complexity.
-
----
-
-# Good Luck!
-
-We look forward to reviewing your submission.
+Good luck—we look forward to reviewing your code and discussing your engineering choices.
